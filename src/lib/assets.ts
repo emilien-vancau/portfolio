@@ -12,4 +12,5 @@ export const assetPaths = {
   ngc5353: "/imgs/NGC5353_astromapper.png",
   collaborationBackground: "/bckgs/colab_bckg.jpg",
   astrobinLogo: "/icons/astrobin-logo.png",
+  cvPdf: "/cv/CV_Vancauwenberghe_Emilien.pdf",
 } as const;
