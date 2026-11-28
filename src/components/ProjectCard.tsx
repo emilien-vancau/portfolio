@@ -1,7 +1,10 @@
+import Link from "next/link";
 import StatusTag, { StatusType } from "./StatusTag";
 import Tag from "./Tag";
+import { projectPath } from "@/lib/paths";
 
 type ProjectCardProps = {
+  slug?: string;
   title: string;
   period: string;
   description: string;
@@ -13,6 +16,7 @@ type ProjectCardProps = {
 };
 
 export default function ProjectCard({
+  slug,
   title,
   period,
   description,
@@ -43,7 +47,7 @@ export default function ProjectCard({
         >
           {title}
         </h3>
-        <StatusTag status={statusTag}/>  
+        <StatusTag status={statusTag} />
       </div>
       <p className={"meta-label " + (isAstro ? "text-[#9fb0d6]" : "text-[#4a5578]")}>
         {period}
@@ -58,8 +62,27 @@ export default function ProjectCard({
           </Tag>
         ))}
       </div>
+      {slug && (
+        <span
+          className={
+            "meta-label transition-transform group-hover:translate-x-1 " +
+            (isAstro ? "text-[#a7e0e7]" : "text-[#2d3085]")
+          }
+        >
+          Read more →
+        </span>
+      )}
     </div>
   );
+
+  // Dedicated page : priority on external link (no nested <a>).
+  if (slug) {
+    return (
+      <Link href={projectPath(variant, slug)} className="block h-full">
+        {content}
+      </Link>
+    );
+  }
 
   if (href) {
     return (

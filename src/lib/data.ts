@@ -107,16 +107,9 @@ export const education: {
 
 ]
 
-export const proProjects: {
-  title: string;
-  period: string;
-  description: string;
-  statusTag: StatusType;
-  tags: string[];
-  href?: string;
-  isDisplay: boolean;
-}[] = [
+export const proProjects: Project[] = [
   {
+    slug: "galaxies-classifier",
     title: "Galaxies classifier",
     period: "",
     description:
@@ -124,6 +117,24 @@ export const proProjects: {
     tags: ["Python", "PyTorch", "Pandas", "Scikit-learn", "AstroNN", "Astropy", "Pixinsight"],
     statusTag: StatusType.Active,
     isDisplay: true,
+    content: [
+      { type: "paragraph", text: "Why this project exists, and what problem it tries to solve." },
+      { type: "heading", text: "Data" },
+      { type: "paragraph", text: "Where the data comes from and how it is prepared." },
+      { type: "list", items: ["DESI survey images", "Amateur astronomers' images"] },
+      { type: "quote", text: "A picture is also a dataset.", author: "Me" },
+      {
+        type: "image",
+        image: {
+          src: "/imgs/M51_final_lrgb.jpg",
+          alt: "M51",
+          caption: "Example of an input image",
+          width: 2048,
+          height: 1506,
+        },
+      },
+      { type: "callout", title: "Takeaway", text: "A short key learning." },
+    ],
   },
   {
     title: "Weather Station",
@@ -172,16 +183,9 @@ export const proProjects: {
   },
 ];
 
-export const astroProjects: {
-  title: string;
-  period: string;
-  description: string;
-  statusTag: StatusType;
-  tags: string[];
-  href?: string;
-  isDisplay: boolean;
-}[] = [
+export const astroProjects: Project[] = [
   {
+    slug: "galaxies-classifier",
     title: "Galaxies classifier",
     period: "",
     description:
@@ -189,6 +193,24 @@ export const astroProjects: {
     tags: ["Deep Learning", "Dataset", "Galaxies", "Deep Sky", "Pixinsight"],
     statusTag: StatusType.Active,
     isDisplay: true,
+    content: [
+      { type: "paragraph", text: "Why this project exists, and what problem it tries to solve." },
+      { type: "heading", text: "Data" },
+      { type: "paragraph", text: "Where the data comes from and how it is prepared." },
+      { type: "list", items: ["DESI survey images", "Amateur astronomers' images"] },
+      { type: "quote", text: "A picture is also a dataset.", author: "Me" },
+      {
+        type: "image",
+        image: {
+          src: "/imgs/M51_final_lrgb.jpg",
+          alt: "M51",
+          caption: "Example of an input image",
+          width: 2048,
+          height: 1506,
+        },
+      },
+      { type: "callout", title: "Takeaway", text: "A short key learning." },
+    ],
   },
   {
     title: "Hearth of the Hearth nebula",
@@ -338,3 +360,43 @@ export const astroGallery: GalleryImage[] = [
     height: 681,
   }
 ];
+
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+  /** Dimensions réelles du fichier (réserve le ratio, évite le layout shift). */
+  width: number;
+  height: number;
+};
+
+export type ContentBlock =
+  | { type: "heading"; text: string; level?: 2 | 3 }
+  | { type: "paragraph"; text: string }
+  | { type: "list"; items: string[]; ordered?: boolean }
+  | { type: "quote"; text: string; author?: string }
+  | { type: "image"; image: ProjectImage }
+  | { type: "gallery"; images: ProjectImage[] }
+  | { type: "callout"; title?: string; text: string }
+  | { type: "code"; code: string; caption?: string };
+
+export type Project = {
+  slug?: string; /** link to the specific /projects/<slug>*/ 
+  title: string;
+  period: string;
+  description: string;
+  statusTag: StatusType;
+  tags: string[];
+  href?: string; /** external link (repo, demo, ...) */
+  isDisplay: boolean;
+  content?: ContentBlock[];
+}
+
+export const getProjects = (variant: "pro" | "astro"): Project[] =>
+  variant === "astro" ? astroProjects : proProjects;
+
+export const getProjectBySlug = (variant: "pro" | "astro", slug: string) =>
+  getProjects(variant).find((p) => p.slug === slug && p.isDisplay);
+
+export const getProjectSlugs = (variant: "pro" | "astro") =>
+  getProjects(variant).flatMap((p) => (p.slug && p.isDisplay ? [p.slug] : []));
