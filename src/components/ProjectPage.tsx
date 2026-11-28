@@ -1,10 +1,14 @@
+import "@/components/mdx/article.css";
+import "katex/dist/katex.min.css";
+
 import Eyebrow from "./Eyebrow";
 import FlowGradientVideo from "./FlowGradientVideo";
-import ProjectContent from "./ProjectContent";
 import StarField from "./StarField";
 import StatusTag from "./StatusTag";
 import Tag from "./Tag";
+import Toc from "./Toc";
 import type { Project } from "@/lib/data";
+import type { ProjectArticle } from "@/lib/mdx";
 import { withBase } from "@/lib/paths";
 
 type Variant = "pro" | "astro";
@@ -25,12 +29,15 @@ const copy = {
 export default function ProjectPage({
   project,
   variant,
+  article,
 }: {
   project: Project;
   variant: Variant;
+  article: ProjectArticle | null;
 }) {
   const isAstro = variant === "astro";
   const c = copy[variant];
+  const hasToc = !!article && article.headings.length >= 3;
 
   const backLinkClass =
     "text-sm underline underline-offset-4 decoration-2 transition-colors " +
@@ -48,6 +55,7 @@ export default function ProjectPage({
         <Eyebrow variant={variant}>
           {c.eyebrow}
           {project.period ? ` · ${project.period}` : ""}
+          {article ? ` · ${article.readingTime} min read` : ""}
         </Eyebrow>
         <h1
           className={
@@ -125,10 +133,24 @@ export default function ProjectPage({
       )}
 
       {/* --------------------------------------------------------- BODY */}
-      <article className="mx-auto max-w-4xl px-6 py-14 md:py-20">
-        {project.content && project.content.length > 0 && (
-          <ProjectContent blocks={project.content} variant={variant} />
+      <article className="relative mx-auto max-w-4xl px-6 py-14 md:py-20">
+        {hasToc && (
+          <>
+            {/* < 2xl: collapsible block above the text */}
+            <details className="toc-details 2xl:hidden">
+              <summary>On this page</summary>
+              <Toc headings={article.headings} showTitle={false} />
+            </details>
+            {/* ≥ 2xl: sticky column in the right margin */}
+            <aside className="absolute left-full top-0 ml-4 hidden h-full w-56 pt-14 md:pt-20 2xl:block">
+              <div className="sticky top-28">
+                <Toc headings={article.headings} />
+              </div>
+            </aside>
+          </>
         )}
+
+        {article && <div className="article">{article.content}</div>}
 
         <div
           className={

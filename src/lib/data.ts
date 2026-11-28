@@ -117,24 +117,6 @@ export const proProjects: Project[] = [
     tags: ["Python", "PyTorch", "Pandas", "Scikit-learn", "AstroNN", "Astropy", "Pixinsight"],
     statusTag: StatusType.Active,
     isDisplay: true,
-    content: [
-      { type: "paragraph", text: "Why this project exists, and what problem it tries to solve." },
-      { type: "heading", text: "Data" },
-      { type: "paragraph", text: "Where the data comes from and how it is prepared." },
-      { type: "list", items: ["DESI survey images", "Amateur astronomers' images"] },
-      { type: "quote", text: "A picture is also a dataset.", author: "Me" },
-      {
-        type: "image",
-        image: {
-          src: "/imgs/M51_final_lrgb.jpg",
-          alt: "M51",
-          caption: "Example of an input image",
-          width: 2048,
-          height: 1506,
-        },
-      },
-      { type: "callout", title: "Takeaway", text: "A short key learning." },
-    ],
   },
   {
     title: "Weather Station",
@@ -193,24 +175,6 @@ export const astroProjects: Project[] = [
     tags: ["Deep Learning", "Dataset", "Galaxies", "Deep Sky", "Pixinsight"],
     statusTag: StatusType.Active,
     isDisplay: true,
-    content: [
-      { type: "paragraph", text: "Why this project exists, and what problem it tries to solve." },
-      { type: "heading", text: "Data" },
-      { type: "paragraph", text: "Where the data comes from and how it is prepared." },
-      { type: "list", items: ["DESI survey images", "Amateur astronomers' images"] },
-      { type: "quote", text: "A picture is also a dataset.", author: "Me" },
-      {
-        type: "image",
-        image: {
-          src: "/imgs/M51_final_lrgb.jpg",
-          alt: "M51",
-          caption: "Example of an input image",
-          width: 2048,
-          height: 1506,
-        },
-      },
-      { type: "callout", title: "Takeaway", text: "A short key learning." },
-    ],
   },
   {
     title: "Hearth of the Hearth nebula",
@@ -361,24 +325,6 @@ export const astroGallery: GalleryImage[] = [
   }
 ];
 
-export type ProjectImage = {
-  src: string;
-  alt: string;
-  caption?: string;
-  /** Dimensions réelles du fichier (réserve le ratio, évite le layout shift). */
-  width: number;
-  height: number;
-};
-
-export type ContentBlock =
-  | { type: "heading"; text: string; level?: 2 | 3 }
-  | { type: "paragraph"; text: string }
-  | { type: "list"; items: string[]; ordered?: boolean }
-  | { type: "quote"; text: string; author?: string }
-  | { type: "image"; image: ProjectImage }
-  | { type: "gallery"; images: ProjectImage[] }
-  | { type: "callout"; title?: string; text: string }
-  | { type: "code"; code: string; caption?: string };
 
 export type Project = {
   slug?: string; /** link to the specific /projects/<slug>*/ 
@@ -389,7 +335,6 @@ export type Project = {
   tags: string[];
   href?: string; /** external link (repo, demo, ...) */
   isDisplay: boolean;
-  content?: ContentBlock[];
 }
 
 export const getProjects = (variant: "pro" | "astro"): Project[] =>

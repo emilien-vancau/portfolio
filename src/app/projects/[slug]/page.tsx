@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProjectPage from "@/components/ProjectPage";
 import { getProjectBySlug, getProjectSlugs } from "@/lib/data";
+import { loadProjectArticle } from "@/lib/mdx";
 
 export const dynamicParams = false;
 
@@ -25,5 +26,6 @@ export default async function ProProjectRoute({ params }: Props) {
   const { slug } = await params;
   const project = getProjectBySlug("pro", slug);
   if (!project) notFound();
-  return <ProjectPage project={project} variant="pro" />;
+  const article = await loadProjectArticle("pro", slug);
+  return <ProjectPage project={project} variant="pro" article={article} />;
 }

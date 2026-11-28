@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProjectPage from "@/components/ProjectPage";
 import { getProjectBySlug, getProjectSlugs } from "@/lib/data";
+import { loadProjectArticle } from "@/lib/mdx";
 
 export const dynamicParams = false;
 
@@ -21,9 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function AstroProjectRoute({ params }: Props) {
+export default async function ProProjectRoute({ params }: Props) {
   const { slug } = await params;
   const project = getProjectBySlug("astro", slug);
   if (!project) notFound();
-  return <ProjectPage project={project} variant="astro" />;
+  const article = await loadProjectArticle("astro", slug);
+  return <ProjectPage project={project} variant="astro" article={article} />;
 }
