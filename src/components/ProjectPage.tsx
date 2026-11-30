@@ -99,7 +99,7 @@ export default function ProjectPage({
       {project.tags.length > 0 && (
         <div>
           <p className={"meta-label mb-2 " + (isAstro ? "text-[#a7e0e7]" : "text-[#2d3085]")}>
-            Tools &amp; technologies
+            {isAstro ? "Topics" : "Tools & technologies"}
           </p>
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag) => (
