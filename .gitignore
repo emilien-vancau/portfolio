@@ -11,6 +11,8 @@
 /public/gradients/aurora/
 /public/gradients/aurora-gradient-loop.*
 
+/content/projects/*/
+
 
 /src/fonts/*
 !/src/fonts/geist/
